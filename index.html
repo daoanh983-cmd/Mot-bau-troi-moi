@@ -1,365 +1,87 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f7edc7">
 <title>2026 — Một Bầu Trời Mới.</title>
-
+<meta name="description" content="Một lá thư dài dành tặng chú Thỏ Da LAB.">
 <style>
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;
-  background:radial-gradient(at top,#FFFDF4,#F8EBC8);
-  color:#725139;
-  font-family:Georgia,serif;
-  text-align:center;
-}
-.cover{
-  min-height:100svh;
-  padding:25px;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-}
-h1{
-  font-size:38px;
-  font-weight:normal;
-  line-height:1.2;
-}
-.envelope{
-  position:relative;
-  width:min(320px,85vw);
-  height:195px;
-  margin:45px auto 30px;
-  background:#E8C77C;
-  border-radius:7px;
-  box-shadow:0 15px 30px #72513930;
-  cursor:pointer;
-  perspective:1000px;
-}
-.flap{
-  position:absolute;
-  inset:0;
-  background:#F5DF9B;
-  clip-path:polygon(0 0,100% 0,50% 65%);
-  transform-origin:top;
-  transition:transform .7s;
-  z-index:3;
-}
-.paper{
-  position:absolute;
-  inset:12px 18px;
-  background:#FFF9EF;
-  padding:25px 10px;
-  transition:transform .8s;
-}
-.front{
-  position:absolute;
-  inset:0;
-  background:#F5DFA5;
-  clip-path:polygon(0 0,50% 65%,100% 0,100% 100%,0 100%);
-  z-index:2;
-}
-.seal{
-  position:absolute;
-  top:54%;
-  left:50%;
-  transform:translate(-50%,-50%);
-  width:55px;
-  height:55px;
-  background:#B77933;
-  border-radius:50%;
-  font-size:36px;
-  display:grid;
-  place-items:center;
-  z-index:4;
-}
-.flower-left,.flower-right{
-  position:absolute;
-  z-index:5;
-  font-size:52px;
-  pointer-events:none;
-}
-.flower-left{bottom:-18px;left:-20px}
-.flower-right{top:-20px;right:-15px}
-.envelope.open .flap{
-  transform:rotateX(180deg);
-  z-index:0;
-}
-.envelope.open .paper{
-  transform:translateY(-65px);
-}
-.envelope.open .seal{opacity:0}
-button{
-  background:#A96C21;
-  color:white;
-  border:none;
-  border-radius:30px;
-  padding:14px 25px;
-  font-size:16px;
-  cursor:pointer;
-}
-button:disabled{opacity:.6}
-.letter{
-  display:none;
-  margin:25px auto 40px;
-  padding:30px 24px;
-  width:92%;
-  max-width:680px;
-  background:#FFFCF4;
-  border:1px solid #EAD8AE;
-  box-shadow:0 10px 35px #72513915;
-  line-height:1.9;
-  text-align:left;
-  font-size:18px;
-  overflow-wrap:anywhere;
-}
-.letter h2{text-align:center;font-weight:normal}
-#message{white-space:pre-wrap}
-.flower{text-align:center;font-size:40px}
-#progress{
-  position:fixed;
-  top:0;
-  left:0;
-  height:4px;
-  background:#DDA638;
-  z-index:10;
-  width:0;
-}
-dialog,.setup{
-  border:1px solid #D7BB85;
-  border-radius:20px;
-  background:#FFF9EF;
-  color:#725139;
-  padding:24px;
-  width:min(90%,600px);
-}
-.setup{margin:30px auto}
-dialog::backdrop{background:#523D27aa}
-input,textarea{
-  display:block;
-  width:100%;
-  margin:15px 0;
-  padding:12px;
-  font-size:16px;
-  border:1px solid #D7BB85;
-  border-radius:8px;
-}
-textarea{min-height:180px}
-#error{color:#A13628}
-@media(prefers-reduced-motion: reduce){
-  html{scroll-behavior:auto}
-  *{transition:none!important}
-}
+:root{--cream:#fffaf0;--butter:#f4dd91;--ink:#584127;--gold:#a66921;--line:#ddcaa1;--olive:#788055;--shadow:0 15px 55px #74532220}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f9f2dc;color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.75;background-image:radial-gradient(circle at 20% 12%,#fffdf2 0,transparent 42%),radial-gradient(circle at 80% 78%,#f3df9d44 0,transparent 40%)}button,input,textarea{font:inherit}button{cursor:pointer;transition:transform .2s,background .2s}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #a66921;outline-offset:3px}button:disabled{cursor:default}.top{max-width:1100px;margin:auto;padding:22px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:14px;letter-spacing:.08em;display:flex;align-items:center;gap:8px}.mini{color:#a66a20;font-size:20px}.toolbar{display:flex;gap:8px;align-items:center}.ghost,.solid{border:1px solid #c7ad71;border-radius:100px;padding:10px 17px;background:#fffaf3;color:#64471f;font-family:Arial,sans-serif;font-size:14px;font-weight:600;line-height:1.3}.ghost:hover{background:#f9eac4}.solid{background:#a96c21;color:#fffaf0;border-color:#a96c21}.solid:hover{background:#8c5316}.stage{min-height:calc(100svh - 95px);max-width:850px;margin:0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:25px 24px 65px;text-align:center;position:relative}.eyebrow{font-family:Arial,sans-serif;letter-spacing:.25em;font-size:12px;color:#906628;text-transform:uppercase;margin:0 0 13px}.stage h1{font-weight:400;font-size:clamp(38px,7vw,68px);line-height:1.12;margin:0 0 13px;letter-spacing:-.045em}.stage h1 em{color:#a66921;font-weight:400}.intro{font-size:clamp(16px,3vw,19px);margin:0;max-width:460px;color:#786243}.envelope-wrap{position:relative;width:min(450px,91vw);margin:49px 0 28px;aspect-ratio:1.62;perspective:1100px}.envelope{height:100%;width:100%;position:relative;display:block;border:0;padding:0;background:transparent;isolation:isolate;border-radius:7px;box-shadow:0 16px 30px #88632634}.envelope:hover{transform:translateY(-4px)}.back{position:absolute;inset:0;background:#e8c77c;border-radius:7px;z-index:0}.insert{position:absolute;inset:8% 7% 10%;display:grid;place-items:center;background:#fff9e6;border:1px solid #e7d8ae;border-radius:3px;color:#90601f;z-index:1;transform:translateY(-13%);transition:transform .85s cubic-bezier(.22,.8,.24,1);font-style:italic;font-size:clamp(18px,4vw,29px)}.flap{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 62%);background:linear-gradient(145deg,#fae5a4,#edce81);transform-origin:top;transition:transform .65s ease;z-index:4;filter:drop-shadow(0 3px 2px #96733b33);border-radius:6px}.front{position:absolute;inset:0;z-index:3;background:linear-gradient(135deg,#f4dc9b,#f8e6b4);clip-path:polygon(0 0,50% 62%,100% 0,100% 100%,0 100%);border-radius:7px}.front:after{content:'';position:absolute;inset:0;background:linear-gradient(28deg,transparent 49.6%,#cead6866 50%,transparent 50.4%),linear-gradient(-28deg,transparent 49.6%,#cead6866 50%,transparent 50.4%)}.seal{position:absolute;z-index:5;left:50%;top:55%;transform:translate(-50%,-50%);width:62px;height:62px;border-radius:50%;background:#b77933;display:grid;place-items:center;box-shadow:inset 0 0 0 3px #cb9558,0 3px 7px #74501f43;transition:opacity .25s}.flower{position:relative;width:var(--size,60px);height:var(--size,60px);display:inline-block;flex:none;transform:rotate(-8deg)}.flower i{position:absolute;left:42%;top:3%;width:16%;height:47%;background:linear-gradient(#efc74e,#f5d86c 55%,#db9c25);border-radius:75% 75% 45% 45%;transform-origin:50% 100%;transform:rotate(calc(var(--i) * 36deg));box-shadow:inset 0 0 0 1px #bd861d19}.flower b{position:absolute;inset:33%;border-radius:50%;background:radial-gradient(circle,#71512c 24%,transparent 28%) 0 0/5px 5px,#95662f;border:2px solid #825525;box-shadow:0 0 0 1px #f4cc55}.seal .flower{--size:47px}.envelope.open .flap{transform:rotateX(180deg);z-index:0}.envelope.open .seal{opacity:0}.envelope.open .insert{transform:translateY(-55%)}.flower-corner{position:absolute;pointer-events:none;opacity:.98}.flower-corner.left{left:-25px;bottom:-18px;transform:rotate(-17deg);--size:88px;z-index:6}.flower-corner.right{right:-12px;top:-19px;transform:rotate(25deg);--size:68px;z-index:6}.open-text{display:flex;flex-direction:column;align-items:center;gap:12px}.open-text small{font-family:Arial,sans-serif;font-size:13px;color:#806b48}.scroll{display:none;max-width:760px;margin:12px auto 75px;padding:0 17px;position:relative}.scroll.visible{display:block;animation:appear .8s ease both}@keyframes appear{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}.paper{background:var(--cream);min-height:450px;position:relative;padding:clamp(30px,7vw,67px);box-shadow:var(--shadow);border:1px solid #eadcbb;border-radius:4px;background-image:repeating-linear-gradient(0deg,#fffaf000 0px,#fffaf000 27px,#b9956010 28px,#fffaf000 29px)}.paper:before,.paper:after{content:'';position:absolute;left:-6px;right:-6px;height:12px;background:linear-gradient(#f8e6b3,#fff5d8,#e9d2a0);border-radius:90px;box-shadow:0 3px 8px #654c1d18}.paper:before{top:-6px}.paper:after{bottom:-6px}.paper-header{text-align:center;border-bottom:1px solid #e7d4a6;padding-bottom:25px;margin-bottom:30px}.paper-header .flower{--size:62px}.paper-header h2{font-size:clamp(32px,6vw,49px);font-weight:400;line-height:1.2;margin:15px 0 6px;color:#84561e;overflow-wrap:anywhere}.paper-header p:empty{display:none}.paper-header p{font-size:14px;font-style:italic;color:#876c46;margin:0}.letter-body{white-space:pre-wrap;overflow-wrap:anywhere;font-size:clamp(17px,2.5vw,20px);line-height:1.95}.end{margin-top:36px;text-align:center;line-height:1}.end .flower{--size:45px;margin:0 -3px;vertical-align:middle}.end .flower:nth-child(2){--size:62px}.close-wrap{text-align:center;margin-top:32px}.footer{text-align:center;padding:16px;font-family:Arial,sans-serif;font-size:13px;color:#8c7756}.editor{position:fixed;inset:0;z-index:20;background:#37271477;display:none;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(3px)}.editor.active{display:flex}.panel{max-width:760px;width:100%;max-height:92dvh;overflow:auto;background:#fffaf0;border:1px solid #ddc99a;box-shadow:var(--shadow);border-radius:18px;padding:clamp(20px,4vw,34px);font-family:Arial,sans-serif;display:flex;flex-direction:column;gap:16px}.panel h2{font:normal 30px Georgia,serif;margin:0;color:#84561e}.panel p{font-size:14px;line-height:1.5;margin:0;color:#7d6749}.panel label{display:grid;gap:6px;font-size:14px;font-weight:bold}.panel input,.panel textarea{padding:11px;border:1px solid #d7c396;background:#fffdf7;border-radius:7px;color:var(--ink);width:100%;font-size:16px;line-height:1.6}.panel textarea{height:clamp(200px,40dvh,430px);resize:vertical}.actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}.count{font-size:13px;color:#7d6749}.notice{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:30;background:#624416;color:white;border-radius:12px;padding:12px 18px;font-size:14px;font-family:Arial,sans-serif;max-width:92vw;display:none}.notice.show{display:block}.reading-progress{position:fixed;top:0;left:0;z-index:10;height:3px;background:#c28b3b;width:0;opacity:0;transition:opacity .2s;pointer-events:none}.reading-progress.active{opacity:1}.hidden{display:none!important}@media(max-width:480px){.top{padding:15px 15px}.brand{font-size:12px;letter-spacing:0}.ghost,.solid{font-size:13px;padding:10px 13px}.stage{min-height:calc(100svh - 75px);padding:18px 20px 40px}.envelope-wrap{width:min(82vw,450px);margin-top:48px}.flower-corner.left{--size:64px;left:-16px;bottom:-13px}.flower-corner.right{--size:52px}.paper{padding:34px 24px}.panel{padding:22px 17px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0s!important;transition-duration:0s!important;scroll-behavior:auto!important}}
 </style>
 </head>
-
 <body>
-
-<div id="progress"></div>
-
-<section class="cover">
-  <p>MỘT LÁ THƯ CUỐI NĂM</p>
-  <h1>2026 —<br>Một Bầu Trời Mới.</h1>
-  <p>Gửi chú Thỏ, từ nana.</p>
-
-  <div class="envelope" id="envelope"
-       onclick="askPassword()">
-    <div class="paper">Gửi chú Thỏ 🌻</div>
-    <div class="front"></div>
-    <div class="flap"></div>
-    <div class="seal">🌻</div>
-    <div class="flower-left">🌻</div>
-    <div class="flower-right">🌻</div>
-  </div>
-
-  <button onclick="askPassword()">Mở thư</button>
+<div class="reading-progress" id="progress" aria-hidden="true"></div>
+<header class="top"><div class="brand"><span class="mini">✿</span> Một lá thư nhỏ</div><div class="toolbar"></div></header>
+<main>
+<section class="stage" id="cover">
+<p class="eyebrow">Một lá thư cuối năm</p>
+<h1 id="coverTitle">2026 —<br><em>Một Bầu Trời Mới.</em></h1>
+<p class="intro" id="coverIntro">Gửi chú Thỏ, từ nana.</p>
+<div class="envelope-wrap">
+<button class="envelope" id="envelope" aria-label="Mở phong bì" aria-expanded="false"><span class="back"></span><span class="insert">Gửi chú Thỏ Da LAB</span><span class="flap"></span><span class="front"></span><span class="seal"><span class="flower"></span></span></button>
+<div class="flower-corner left"><span class="flower"></span></div><div class="flower-corner right"><span class="flower"></span></div>
+</div>
+<div class="open-text"><button class="solid" id="openBtn">Mở thư</button><small id="hint">Chạm vào phong bì để đọc thư</small></div>
 </section>
+<section class="scroll" id="scroll" aria-label="Nội dung lá thư">
+<article class="paper"><div class="paper-header"><span class="flower"></span><h2 id="letterTitle">2026 — Một Bầu Trời Mới.</h2></div><div class="letter-body" id="letterBody"></div><div class="end" aria-hidden="true"><span class="flower"></span><span class="flower"></span><span class="flower"></span></div></article>
+<div class="close-wrap"><button class="ghost" id="closeBtn">Gấp thư lại</button></div>
+</section>
+</main>
+<footer class="footer">🌻 &nbsp; Hẹn gặp chú dưới một bầu trời mới — 2027.</footer>
 
-<dialog id="lock">
-  <div class="flower">🌻</div>
-  <h2>Mật khẩu lá thư</h2>
-  <form id="unlock">
-    <input type="password" id="password"
-      placeholder="Nhập mật khẩu" required>
-    <button type="submit" id="unlockButton">
-      Mở thư
-    </button>
-    <p id="error"></p>
-  </form>
-  <button onclick="document.getElementById('lock').close()">
-    Đóng
-  </button>
-</dialog>
-
-<article class="letter" id="letter">
-  <div class="flower">🌻</div>
-  <h2>2026 — Một Bầu Trời Mới.</h2>
-  <div id="message"></div>
-  <div class="flower">🌻 🌻 🌻</div>
-</article>
-
+<div class="editor" id="lock" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
+<form class="panel" id="unlock">
+<h2 id="lockTitle">Một lá thư dành riêng cho chú 🌻</h2>
+<p>Nhập mật khẩu để mở phong bì.</p>
+<label>Mật khẩu<input id="pass" type="password" required autocapitalize="off" autocomplete="off" spellcheck="false"></label>
+<p id="status" role="status"></p>
+<div class="actions"><button type="button" class="ghost" id="cancel">Hủy</button><button class="solid" id="submit">Mở thư</button></div>
+</form></div>
+<div class="editor" id="setup"><form class="panel" id="setupForm">
+<h2>Thiết lập lá thư</h2><p>Dán nội dung và mã hóa ngay trên thiết bị. Không đưa mật khẩu hoặc thư gốc lên GitHub.</p>
+<label>Nội dung thư<textarea id="draft" required></textarea></label>
+<label>Mật khẩu<input id="newPass" required minlength="12" autocapitalize="off" autocomplete="off" spellcheck="false"></label>
+<button type="button" class="ghost" id="random">Tạo mật khẩu ngẫu nhiên</button>
+<button type="submit" class="solid">Mã hóa lá thư</button>
+<label>Mã hóa để lưu vào letter.json<textarea id="output" readonly></textarea></label>
+<button type="button" class="ghost" id="copy">Sao chép mã</button><p id="setupStatus" role="status"></p>
+</form></div>
 <script>
-const $ = id => document.getElementById(id);
-
-const encoder = new TextEncoder();
-
-function b64(bytes) {
-  return btoa(Array.from(bytes, b =>
-    String.fromCharCode(b)).join(""));
-}
-
-function unb64(text) {
-  return Uint8Array.from(atob(text),
-    c => c.charCodeAt(0));
-}
-
-async function getKey(password,salt) {
-  const material = await crypto.subtle.importKey(
-    "raw",
-    encoder.encode(password.trim()),
-    "PBKDF2",
-    false,
-    ["deriveKey"]
-  );
-
-  return crypto.subtle.deriveKey({
-    name:"PBKDF2",
-    salt:salt,
-    iterations:250000,
-    hash:"SHA-256"
-  },material,{
-    name:"AES-GCM",
-    length:256
-  },false,["encrypt","decrypt"]);
-}
-
-function askPassword() {
-  $("lock").showModal();
-  $("password").focus();
-}
-
-$("unlock").onsubmit = async event => {
-  event.preventDefault();
-  $("error").textContent="";
-  $("unlockButton").disabled=true;
-
-  try {
-    const response = await fetch("letter.json",{
-      cache:"no-store"
-    });
-
-    if(!response.ok) {
-      $("error").textContent="Thư chưa được thiết lập.";
-      return;
-    }
-
-    const data = await response.json();
-    const key = await getKey(
-      $("password").value,
-      unb64(data.salt)
-    );
-
-    const clear = await crypto.subtle.decrypt({
-      name:"AES-GCM",
-      iv:unb64(data.iv)
-    },key,unb64(data.content));
-
-    $("message").textContent =
-      new TextDecoder().decode(clear);
-
-    $("password").value="";
-    $("lock").close();
-    $("envelope").classList.add("open");
-
-    setTimeout(()=>{
-      $("letter").style.display="block";
-      $("letter").scrollIntoView();
-    },850);
-
-  } catch(error) {
-    $("error").textContent=
-      "Không mở được thư. Hãy kiểm tra mật khẩu.";
-  } finally {
-    $("unlockButton").disabled=false;
-  }
+const $=id=>document.getElementById(id);
+document.querySelectorAll('.flower').forEach(el=>{for(let i=0;i<10;i++){let p=document.createElement('i');p.style.setProperty('--i',i);el.appendChild(p)}el.appendChild(document.createElement('b'))});
+const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+function b64(a){let out='';for(const b of new Uint8Array(a))out+=String.fromCharCode(b);return btoa(out)}
+const enc=new TextEncoder();
+async function getKey(password,salt){const key=await crypto.subtle.importKey('raw',enc.encode(password.trim()),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt,iterations:250000},key,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+let opened=false,busy=false;
+function lock(){if(opened||busy)return;$('lock').classList.add('active');$('status').textContent='';$('pass').focus()}
+function cancel(){if(busy)return;$('lock').classList.remove('active');$('pass').value='';$('openBtn').focus()}
+$('envelope').onclick=lock;$('openBtn').onclick=lock;$('cancel').onclick=cancel;
+$('unlock').onsubmit=async e=>{
+ e.preventDefault();if(busy)return;busy=true;$('submit').disabled=true;$('status').textContent='Đang mở thư…';
+ try{
+ const res=await fetch('./letter.json',{cache:'no-store'});if(!res.ok)throw new Error('file');
+ const data=await res.json();const key=await getKey($('pass').value,bytes(data.salt));
+ const clear=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes(data.iv)},key,bytes(data.content));
+ let body=new TextDecoder().decode(clear);let title='2026 — Một Bầu Trời Mới.';
+ try{const d=JSON.parse(body);if(typeof d.body==='string'){body=d.body;if(typeof d.title==='string')title=d.title}}catch{}
+ $('letterTitle').textContent=title;$('letterBody').textContent=body;
+ $('pass').value='';$('lock').classList.remove('active');opened=true;
+ $('envelope').classList.add('open');$('envelope').setAttribute('aria-expanded','true');
+ $('openBtn').textContent='Lá thư đã mở';$('openBtn').disabled=true;$('hint').textContent='Cuộn xuống để đọc';
+ setTimeout(()=>{$('scroll').classList.add('visible');readingProgress();$('scroll').scrollIntoView({behavior:'smooth',block:'start'})},matchMedia('(prefers-reduced-motion: reduce)').matches?0:850);
+ }catch(err){$('status').textContent=err.message==='file'?'Chưa tải được lá thư. Hãy thử lại sau.':'Không mở được thư. Kiểm tra lại mật khẩu.'}
+ finally{busy=false;$('submit').disabled=false}
 };
-
-window.addEventListener("scroll",()=>{
-  const total=document.documentElement.scrollHeight-innerHeight;
-  $("progress").style.width=
-    (total>0?scrollY/total*100:0)+"%";
-});
-
-if(new URLSearchParams(location.search).has("setup")) {
-
-  document.body.innerHTML=`
-    <main class="setup">
-      <h1>🌻 Soạn lá thư</h1>
-      <p>Nội dung chỉ được mã hóa trên điện thoại này.</p>
-      <textarea id="draft" placeholder="Dán lá thư tại đây"></textarea>
-      <label>Mật khẩu được tạo ngẫu nhiên</label>
-      <input id="secret" readonly>
-      <button id="generate">Mã hóa lá thư</button>
-      <textarea id="result" readonly
-        placeholder="Mã đã được bảo vệ"></textarea>
-      <button id="copy">Sao chép mã</button>
-      <p id="status"></p>
-    </main>`;
-
-  const random=crypto.getRandomValues(new Uint8Array(12));
-  $("secret").value=Array.from(random,b=>
-    b.toString(16).padStart(2,"0")
-  ).join("").toUpperCase().match(/.{4}/g).join("-");
-
-  $("generate").onclick=async()=>{
-    if(!$("draft").value.trim()){
-      $("status").textContent="Hãy nhập nội dung thư.";
-      return;
-    }
-
-    $("generate").disabled=true;
-
-    try{
-      const salt=crypto.getRandomValues(new Uint8Array(16));
-      const iv=crypto.getRandomValues(new Uint8Array(12));
-      const key=await getKey($("secret").value,salt);
-
-      const encrypted=await crypto.subtle.encrypt({
-        name:"AES-GCM",iv:iv
-      },key,encoder.encode($("draft").value));
-
-      $("result").value=JSON.stringify({
-        salt:b64(salt),
-        iv:b64(iv),
-        content:b64(new Uint8Array(encrypted))
-      });
-
-      $("status").textContent=
-        "Đã mã hóa. Hãy lưu lại mật khẩu.";
-    }catch(e){
-      $("status").textContent="Chưa mã hóa được.";
-    }finally{
-      $("generate").disabled=false;
-    }
-  };
-
-  $("copy").onclick=async()=>{
-    if(!$("result").value)return;
-    try{
-      await navigator.clipboard.writeText($("result").value);
-      $("status").textContent="Đã sao chép mã.";
-    }catch(e){
-      $("result").select();
-      $("status").textContent="Hãy chọn Sao chép.";
-    }
-  };
-}
-</script>
-
-</body>
-</html>
+$('closeBtn').onclick=()=>{opened=false;$('scroll').classList.remove('visible');$('letterBody').textContent='';$('envelope').classList.remove('open');$('envelope').setAttribute('aria-expanded','false');$('openBtn').disabled=false;$('openBtn').textContent='Mở thư';$('hint').textContent='Chạm vào phong bì để đọc thư';readingProgress();window.scrollTo({top:0,behavior:'smooth'})};
+function readingProgress(){const sec=$('scroll');const length=Math.max(1,sec.offsetHeight-innerHeight);const progress=Math.max(0,Math.min(1,(scrollY-sec.offsetTop)/length));$('progress').classList.toggle('active',opened);$('progress').style.width=(progress*100)+'%'}
+window.addEventListener('scroll',readingProgress,{passive:true});window.addEventListener('resize',readingProgress);
+function random(){return Array.from(crypto.getRandomValues(new Uint8Array(12)),v=>v.toString(16).padStart(2,'0')).join('').match(/.{4}/g).join('-')}
+$('random').onclick=()=>{$('newPass').value=random();$('output').value=''};
+$('setupForm').onsubmit=async e=>{e.preventDefault();$('output').value='';try{const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));const key=await getKey($('newPass').value,salt);const ciphertext=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,enc.encode($('draft').value));$('output').value=JSON.stringify({salt:b64(salt),iv:b64(iv),content:b64(ciphertext)});$('setupStatus').textContent='Đã mã hóa. Lưu mật khẩu riêng và sao chép mã.'}catch{$('setupStatus').textContent='Không mã hóa được. Hãy thử lại.'}};
+$('copy').onclick=async()=>{if(!$('output').value)return;try{await navigator.clipboard.writeText($('output').value);$('setupStatus').textContent='Đã sao chép mã.'}catch{$('output').focus();$('output').select();$('setupStatus').textContent='Chọn và sao chép mã trong ô.'}};
+if(new URLSearchParams(location.search).get('setup')==='1'){$('setup').classList.add('active');$('newPass').value=random()}
+</script></body></html>
