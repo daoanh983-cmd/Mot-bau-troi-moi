@@ -1,0 +1,216 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 — Một Bầu Trời Mới.</title>
+<style>
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: #FFF9EF;
+  color: #725139;
+  font-family: Georgia, serif;
+  text-align: center;
+}
+
+.cover {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+}
+
+h1 {
+  font-size: 38px;
+  font-weight: normal;
+  line-height: 1.2;
+}
+
+.envelope {
+  position: relative;
+  width: min(310px, 85vw);
+  height: 190px;
+  margin: 45px auto 30px;
+  background: #E8C77C;
+  border-radius: 7px;
+  box-shadow: 0 15px 30px #72513930;
+  cursor: pointer;
+  perspective: 1000px;
+}
+
+.flap {
+  position: absolute;
+  inset: 0;
+  background: #F5DF9B;
+  clip-path: polygon(0 0, 100% 0, 50% 65%);
+  transform-origin: top;
+  transition: transform 0.7s;
+  z-index: 3;
+}
+
+.paper {
+  position: absolute;
+  inset: 12px 18px;
+  background: #FFF9EF;
+  padding: 25px 10px;
+  transition: transform 0.8s;
+  border-radius: 3px;
+}
+
+.front {
+  position: absolute;
+  inset: 0;
+  background: #F5DFA5;
+  clip-path: polygon(0 0, 50% 65%, 100% 0,
+                     100% 100%, 0 100%);
+  border-radius: 7px;
+  z-index: 2;
+}
+
+.seal {
+  position: absolute;
+  top: 54%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 55px;
+  height: 55px;
+  background: #B77933;
+  border-radius: 50%;
+  font-size: 36px;
+  display: grid;
+  place-items: center;
+  z-index: 4;
+  transition: opacity 0.3s;
+}
+
+.envelope.open .flap {
+  transform: rotateX(180deg);
+  z-index: 0;
+}
+
+.envelope.open .paper {
+  transform: translateY(-65px);
+}
+
+.envelope.open .seal {
+  opacity: 0;
+}
+
+button {
+  background: #A96C21;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 14px 25px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.letter {
+  display: none;
+  margin: 25px auto 40px;
+  padding: 30px 24px;
+  width: 92%;
+  max-width: 680px;
+  background: #FFFCF4;
+  border: 1px solid #EAD8AE;
+  box-shadow: 0 10px 35px #72513915;
+  line-height: 1.9;
+  text-align: left;
+  font-size: 18px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.letter h2 {
+  text-align: center;
+  font-weight: normal;
+}
+
+.flower {
+  text-align: center;
+  font-size: 40px;
+}
+
+#progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 4px;
+  background: #DDA638;
+  z-index: 10;
+  width: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<section class="cover">
+
+  <p>MỘT LÁ THƯ CUỐI NĂM</p>
+
+  <h1>2026 —<br>Một Bầu Trời Mới.</h1>
+
+  <p>Gửi chú Thỏ, từ nana.</p>
+
+  <div class="envelope" id="envelope"
+       onclick="openLetter()">
+
+    <div class="paper">Gửi chú Thỏ 🌻</div>
+    <div class="front"></div>
+    <div class="flap"></div>
+    <div class="seal">🌻</div>
+
+  </div>
+
+  <button onclick="openLetter()">Mở thư</button>
+
+</section>
+
+<article class="letter" id="letter"><div class="flower">🌻</div><h2>2026 — Một Bầu Trời Mới.</h2><div id="message">Gửi chú Thỏ,
+
+Đây là lá thư mẫu để thử giao diện.
+
+Hẹn gặp chú dưới một bầu trời mới — 2027.
+
+nana 🌻</div><div class="flower">🌻 🌻 🌻</div></article>
+
+<script>
+function openLetter() {
+  document.getElementById("envelope")
+    .classList.add("open");
+
+  setTimeout(function() {
+    const letter = document.getElementById("letter");
+    letter.style.display = "block";
+    letter.scrollIntoView({behavior: "smooth"});
+  }, 850);
+}
+
+window.addEventListener("scroll", function() {
+  const total = document.documentElement.scrollHeight
+    - window.innerHeight;
+
+  const progress = total > 0
+    ? window.scrollY / total * 100 : 0;
+
+  document.getElementById("progress")
+    .style.width = progress + "%";
+});
+</script>
+
+</body>
+</html>
